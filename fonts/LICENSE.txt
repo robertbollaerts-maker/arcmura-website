@@ -1,0 +1,8 @@
+Fonts used on arcmura.com, hosted on this site.
+
+Jost: Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)
+Inter: Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+IBM Plex Mono: Copyright 2017 IBM Corp. (https://github.com/IBM/plex)
+
+All three are licensed under the SIL Open Font License, Version 1.1.
+The full license text is available at https://openfontlicense.org/open-font-license-official-text/

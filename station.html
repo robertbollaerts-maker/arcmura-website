@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arcmura Station | A team-building space station simulator</title>
+  <meta name="description" content="A browser-based team-building space station simulator for companies. Work together through missions inspired by real events in space.">
+  <meta property="og:title" content="Arcmura Station">
+  <meta property="og:description" content="A team-building space station simulator, based on real events.">
+  <meta property="og:image" content="https://arcmura.com/img/station-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .hero--station .wrap { max-width: var(--max); }
+    .hero--station h1, .hero--station .lede { max-width: 13em; }
+    .hero--station .lede { max-width: 30em; }
+    .hero--station { align-items: flex-start; }
+    .hero--station .stars { opacity: .6; }
+    .station-art { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: min(33.33vw, 100%); pointer-events: none; }
+    .station-art img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; }
+    .hero--station .hero-fade { height: 8%; }
+    @media (min-width: 901px) {
+      .hero--station { min-height: 86vh; min-height: 86svh; }
+      .shot-mode .hero--station { min-height: 780px; }
+    }
+    @media (max-width: 900px) {
+      .station-art { top: 64px; bottom: auto; height: 66vw; }
+      .station-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 55%, var(--bg)); }
+      .hero--station > .wrap { padding-top: calc(64px + 62vw); }
+    }
+    .cta-note { margin: 18px 0 0; color: var(--ink-2); font-size: 14px; }
+    .station-interior { padding-bottom: clamp(64px, 9vw, 120px); }
+    .station-interior figure { margin: 0; }
+    .station-interior img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; }
+    .station-interior figcaption { display: block; margin-top: 14px; color: var(--ink-2); background: none; position: static; padding: 0; }
+    @media (max-width: 700px) { .station-interior img { aspect-ratio: 16 / 10; object-position: 55% 50%; } }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Arcmura home"><img src="img/wordmark.png" alt="Arcmura"></a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-home" href="index.html">Home</a>
+      <a href="station.html" aria-current="page">Arcmura Station</a>
+      <a href="arc7.html">ARC7</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero--station">
+    <canvas class="stars" data-density="1.1" aria-hidden="true"></canvas>
+    <picture class="station-art" aria-hidden="true">
+      <source media="(max-width: 900px)" srcset="img/station-hero-mobile.jpg">
+      <img src="img/station-hero.jpg" alt="">
+    </picture>
+    <div class="hero-fade" aria-hidden="true"></div>
+    <div class="scroll-cue" aria-hidden="true"><span>Scroll</span></div>
+    <div class="wrap">
+      <span class="label intro">Team-building · For companies · In development</span>
+      <h1 class="intro d1">Arcmura Station</h1>
+      <p class="lede intro d2">A team-building space station simulator for companies. Each crew member has a different role and different information. Together, you face challenges inspired by real events in space.</p>
+      <div class="btn-row intro d3">
+        <a class="btn btn--solid" href="mailto:hello@arcmura.com?subject=Arcmura%20Station%20pilot%20interest">Register your interest <span class="arrow">→</span></a>
+        <a class="btn" href="#how">How it works</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="facts">
+        <div class="fact reveal"><span class="label">Crew</span><div class="big">3 to 5</div><p>Players per crew. Larger groups form multiple crews.</p></div>
+        <div class="fact reveal d1"><span class="label">Session</span><div class="big">About 60 min</div><p>Including briefing, mission and debrief.</p></div>
+        <div class="fact reveal d2"><span class="label">Platform</span><div class="big">Browser</div><p>One laptop per player. Nothing to install.</p></div>
+        <div class="fact reveal d3"><span class="label">Languages</span><div class="big">EN · NL</div><p>English and Dutch at launch.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--systems" id="how">
+    <div class="wrap systems">
+      <div>
+        <span class="label reveal">Connected systems</span>
+        <h2 class="reveal d1" style="margin:18px 0 24px">One problem never stays in one place.</h2>
+        <p class="lede reveal d2">A cooling system fails. One crew member notices rising temperatures, while another monitors the station's power supply. To protect the station, the crew may have to cut power to other systems.</p>
+      </div>
+      <svg class="reveal d1" viewBox="0 0 500 440" role="img" aria-label="Diagram of six connected station systems around the crew, with cooling raising an alert">
+        <g class="links">
+          <path class="link" d="M250 60 389 140 389 300 250 380 111 300 111 140Z"/>
+          <path class="link" d="M250 60 250 220M389 140 250 220M389 300 250 220M250 380 250 220M111 300 250 220M111 140 250 220"/>
+          <path class="pulse" d="M250 60 389 140 389 300 250 380 111 300 111 140 250 60"/>
+          <path class="pulse" style="animation-delay:-1.5s" d="M250 60 250 220 389 300"/>
+          <path class="pulse" style="animation-delay:-3s" d="M250 60 389 140 250 220 111 300"/>
+          <path class="chain" d="M250 60 389 140"/>
+        </g>
+        <g class="node"><circle cx="250" cy="220" r="34"/><text x="250" y="224" text-anchor="middle">Crew</text></g>
+        <g class="node alert"><circle class="ring" cx="250" cy="60" r="10"/><circle cx="250" cy="60" r="10"/><text x="250" y="32" text-anchor="middle">Cooling</text></g>
+        <g class="node follow"><circle class="ring" cx="389" cy="140" r="10"/><circle cx="389" cy="140" r="10"/><text x="408" y="144">Power</text></g>
+        <g class="node"><circle cx="389" cy="300" r="10"/><text x="408" y="304">Life support</text></g>
+        <g class="node"><circle cx="250" cy="380" r="10"/><text x="250" y="412" text-anchor="middle">Comms</text></g>
+        <g class="node"><circle cx="111" cy="300" r="10"/><text x="92" y="304" text-anchor="end">Science lab</text></g>
+        <g class="node"><circle cx="111" cy="140" r="10"/><text x="92" y="144" text-anchor="end">Robotics</text></g>
+      </svg>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label reveal">What makes it different</span>
+        <h2 class="reveal d1">Real problems. Real teamwork.</h2>
+        <p class="lede reveal d2">No single crew member has all the information needed to solve a problem. Players share what they know and make decisions together to keep the station running.</p>
+      </div>
+
+      <div class="features">
+        <div class="feature reveal">
+          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="13" r="5"/><circle cx="28" cy="13" r="5"/><circle cx="20" cy="29" r="5"/><path d="M16 16.5l2 8M24 16.5l-2 8M17 13h6"/></svg>
+          <h3>Every role matters</h3>
+          <p>Each player has their own role, screen and information. The crew must share what they know to make decisions together.</p>
+        </div>
+        <div class="feature reveal d1">
+          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M3 20h34M20 3c5 5 7 11 7 17s-2 12-7 17c-5-5-7-11-7-17s2-12 7-17Z"/></svg>
+          <h3>Inspired by real events</h3>
+          <p>From cooling failures to power problems, our missions draw on real incidents in space. Your crew has to understand what is happening and decide how to respond.</p>
+        </div>
+        <div class="feature reveal d2">
+          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M5 9h22v15H14l-6 5v-5H5z"/><path d="M27 15h8v14h-3v4l-5-4h-9v-5"/></svg>
+          <h3>Talk about it after</h3>
+          <p>A short debrief gives your team time to reflect on how the crew worked together.</p>
+        </div>
+        <div class="feature reveal">
+          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M14 6v16l-4-3-3 3 9 12h14l3-12-11-3V6a2.5 2.5 0 0 0-5 0Z"/></svg>
+          <h3>No gaming experience needed</h3>
+          <p>Simple point-and-click controls, with no fast reflexes required.</p>
+        </div>
+        <div class="feature reveal d1">
+          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="5" y="9" width="30" height="19" rx="1"/><path d="M2 32h36M17 15l6 4-6 4z"/></svg>
+          <h3>In one room or remotely</h3>
+          <p>Play together in a meeting room or join from different locations.</p>
+        </div>
+        <div class="feature reveal d2">
+          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="20" cy="20" r="16"/><path d="M20 10v10l7 5"/></svg>
+          <h3>Easy to host</h3>
+          <p>A facilitator or team lead hosts the session. A guided briefing explains the controls and each crew member's role.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="station-interior">
+    <div class="wrap">
+      <figure class="reveal">
+        <img src="img/station-interior.jpg" alt="Concept art of the station's control module: workstations with screens for different systems, and Earth through a window" loading="lazy">
+        <figcaption class="label">Concept art</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label reveal">A session · About 60 min</span>
+        <h2 class="reveal d1">From briefing to debrief</h2>
+      </div>
+      <div class="timeline">
+        <div class="step reveal"><span class="label">01 · Briefing</span><div class="time">5 min</div><p>A short guided tutorial. Everyone learns their role and the controls.</p></div>
+        <div class="step is-main reveal d1"><span class="label">02 · Mission</span><div class="time">About 45 min</div><p>Respond to alarms and make decisions together to keep the station running.</p></div>
+        <div class="step reveal d2"><span class="label">03 · Debrief</span><div class="time">About 10 min</div><p>Learn about the real events that inspired the mission. Your team lead then guides a short discussion about how the crew worked together.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <canvas class="stars" data-density=".7" aria-hidden="true"></canvas>
+    <div class="wrap" style="position:relative">
+      <span class="label reveal">For HR, L&amp;D and team leads</span>
+      <h2 class="reveal d1" style="margin-top:18px">Be one of the first crews.</h2>
+      <p class="lede reveal d2">We're planning pilot sessions with companies in 2027. Register your interest and we'll contact you when pilot sessions become available.</p>
+      <div class="btn-row reveal d3">
+        <a class="btn btn--solid" href="mailto:hello@arcmura.com?subject=Arcmura%20Station%20pilot%20interest">Register your interest <span class="arrow">→</span></a>
+      </div>
+      <p class="cta-note reveal d3">No commitment required.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>Let's talk.</h3>
+        <p class="muted">Questions, press, pilots or partnerships.</p>
+        <a class="mail" href="mailto:hello@arcmura.com?subject=Arcmura%20enquiry">hello@arcmura.com</a>
+      </div>
+      <div>
+        <span class="label">Projects</span>
+        <ul class="footer-links">
+          <li><a href="station.html">Arcmura Station</a></li>
+          <li><a href="arc7.html">ARC7</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <img src="img/wordmark.png" alt="Arcmura">
+      <span class="label">© <span data-year>2026</span> Arcmura</span>
+    </div>
+    <p class="privacy-note">This website uses no cookies or tracking tools. We use your contact details to respond to enquiries and provide updates you have requested.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
