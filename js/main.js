@@ -106,3 +106,25 @@
   // ---------- year ----------
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
+
+/* ARC7 intro film: muted autoplay loop, sound toggle, calmer for reduced motion */
+(function () {
+  document.querySelectorAll(".film-frame").forEach(function (frame) {
+    var video = frame.querySelector("video");
+    var btn = frame.querySelector(".film-sound");
+    if (!video) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.removeAttribute("autoplay");
+      video.pause();
+      video.controls = true;
+    }
+    if (btn) {
+      btn.addEventListener("click", function () {
+        video.muted = !video.muted;
+        if (!video.muted && video.paused) video.play();
+        btn.textContent = video.muted ? "Sound on" : "Sound off";
+        btn.setAttribute("aria-pressed", String(!video.muted));
+      });
+    }
+  });
+})();
