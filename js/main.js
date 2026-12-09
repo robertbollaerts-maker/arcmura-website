@@ -190,7 +190,8 @@
     new FormData(form).forEach(function (v, k) { if (k !== "botcheck") data[k] = v; });
     var key = form.getAttribute("data-key");
     if (key) data.access_key = key;
-    data.subject = "Arcmura Station pilot interest: " + (data.company || "");
+    var subj = form.getAttribute("data-subject");
+    data.subject = subj ? subj + (data.name || data.email || "") : "Arcmura Station pilot interest: " + (data.company || "");
     data.from_name = "Arcmura website";
 
     btn.disabled = true;
