@@ -89,18 +89,46 @@
   var box = document.querySelector(".lightbox");
   if (box && box.showModal) {
     var img = box.querySelector("img"), cap = box.querySelector("p");
-    document.querySelectorAll(".shot").forEach(function (shot) {
+    var shots = Array.prototype.slice.call(document.querySelectorAll(".shot"));
+    var current = 0;
+    function show(i) {
+      current = (i + shots.length) % shots.length;
+      var shot = shots[current], src = shot.querySelector("img");
+      img.src = src.currentSrc || src.src; img.alt = src.alt;
+      var text = (shot.querySelector("figcaption") || {}).textContent || "";
+      cap.textContent = (current + 1) + " / " + shots.length + (text ? "  ·  " + text : "");
+    }
+    shots.forEach(function (shot, i) {
       shot.setAttribute("tabindex", "0");
-      function open() {
-        var src = shot.querySelector("img");
-        img.src = src.currentSrc || src.src; img.alt = src.alt;
-        cap.textContent = (shot.querySelector("figcaption") || {}).textContent || "";
-        box.showModal();
-      }
+      function open() { show(i); box.showModal(); }
       shot.addEventListener("click", open);
       shot.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
     });
-    box.addEventListener("click", function (e) { if (e.target === box || e.target.tagName === "BUTTON") box.close(); });
+    var many = shots.length > 1;
+    box.querySelectorAll(".lb-nav").forEach(function (b) { b.hidden = !many; });
+    box.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t.classList.contains("lb-prev")) { show(current - 1); return; }
+      if (t.classList.contains("lb-next")) { show(current + 1); return; }
+      if (t === box || t.classList.contains("lb-close")) box.close();
+    });
+    box.addEventListener("keydown", function (e) {
+      if (!many) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); show(current + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(current - 1); }
+    });
+    // swipe left / right on touch screens
+    var startX = null, startY = 0;
+    box.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) { startX = null; return; }
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+    }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (startX === null || !many) return;
+      var dx = e.changedTouches[0].clientX - startX, dy = e.changedTouches[0].clientY - startY;
+      startX = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
   }
 
   // ---------- year ----------

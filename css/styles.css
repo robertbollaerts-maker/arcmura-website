@@ -331,6 +331,14 @@ section { position: relative; }
   position: fixed; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 50%;
   border: 1px solid var(--line-2); background: rgba(5,5,5,.7); color: var(--ink); font-size: 22px; cursor: pointer;
 }
+.lightbox .lb-nav { top: 50%; right: auto; transform: translateY(-50%); width: 52px; height: 52px; font-size: 30px; line-height: 1; }
+.lightbox .lb-prev { left: 18px; }
+.lightbox .lb-next { left: auto; right: 18px; }
+.lightbox button:hover { border-color: var(--ink); }
+.lightbox img { touch-action: pan-y; user-select: none; -webkit-user-drag: none; }
+@media (max-width: 600px) {
+  .lightbox .lb-nav { top: auto; bottom: 18px; transform: none; width: 46px; height: 46px; font-size: 26px; }
+}
 
 /* footer */
 .site-footer { border-top: 1px solid var(--line); padding: 72px 0 40px; }
