@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register your interest | Arcmura Station</title>
+  <meta name="description" content="Register your interest in an Arcmura Station pilot session for your team. We're planning pilot sessions with companies in 2027.">
+  <meta property="og:title" content="Arcmura Station pilot sessions">
+  <meta property="og:description" content="Register your interest in a pilot session for your team.">
+  <meta property="og:image" content="https://arcmura.com/img/station-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Arcmura home"><img src="img/wordmark.png" alt="Arcmura"></a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-home" href="index.html">Home</a>
+      <a href="station.html" aria-current="page">Arcmura Station</a>
+      <a href="arc7.html">ARC7</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="register">
+    <canvas class="stars" data-density=".7" aria-hidden="true"></canvas>
+    <div class="wrap register-grid">
+      <div class="register-intro">
+        <span class="label intro">Arcmura Station · Pilot sessions</span>
+        <h1 class="intro d1">Become part of the first crew.</h1>
+        <p class="lede intro d2">We're planning pilot sessions with companies in 2027. Leave your details and we'll contact you when pilot sessions become available.</p>
+        <p class="cta-note intro d3">No commitment required.</p>
+      </div>
+
+      <div class="register-panel intro d2">
+        <form class="register-form" data-endpoint="https://api.web3forms.com/submit" data-key="127ad553-8478-4466-8db7-b60a1a2bee0d" novalidate>
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-company">Company</label>
+            <input id="f-company" name="company" type="text" autocomplete="organization" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Work email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="f-role">Role <span class="optional">Optional</span></label>
+            <input id="f-role" name="role" type="text" autocomplete="organization-title">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-size">Group size</label>
+              <select id="f-size" name="group_size" required>
+                <option value="" selected disabled>Choose</option>
+                <option>Up to 5 people</option>
+                <option>6 to 15 people</option>
+                <option>16 to 30 people</option>
+                <option>More than 30 people</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-lang">Language</label>
+              <select id="f-lang" name="language" required>
+                <option value="" selected disabled>Choose</option>
+                <option>English</option>
+                <option>Dutch</option>
+                <option>Either</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-msg">Anything we should know? <span class="optional">Optional</span></label>
+            <textarea id="f-msg" name="message" rows="4"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="f-hp">Leave this field empty</label>
+            <input id="f-hp" name="botcheck" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="form-privacy">We use these details only to contact you about Arcmura Station pilot sessions. The form service Web3Forms delivers your message to us by email.</p>
+          <button class="btn btn--solid" type="submit">Register your interest <span class="arrow">→</span></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="register-done" hidden>
+          <span class="label">Received</span>
+          <h2>Thank you.</h2>
+          <p class="lede">We've received your details and will contact you when pilot sessions become available.</p>
+          <a class="btn" href="station.html">Back to Arcmura Station <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>Let's talk.</h3>
+        <p class="muted">Questions, press, pilots or partnerships.</p>
+        <a class="mail" href="mailto:info@arcmura.com?subject=Arcmura%20enquiry">info@arcmura.com</a>
+      </div>
+      <div>
+        <span class="label">Projects</span>
+        <ul class="footer-links">
+          <li><a href="station.html">Arcmura Station</a></li>
+          <li><a href="arc7.html">ARC7</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <img src="img/wordmark.png" alt="Arcmura">
+      <span class="label">© <span data-year>2026</span> Arcmura</span>
+    </div>
+    <p class="privacy-note">This website uses no cookies or tracking tools. We use your contact details to respond to enquiries and provide updates you have requested.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

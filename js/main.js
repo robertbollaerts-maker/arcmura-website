@@ -128,3 +128,64 @@
     }
   });
 })();
+
+/* Register form: checks required fields, sends to the form service, shows a thank-you */
+(function () {
+  var form = document.querySelector(".register-form");
+  if (!form) return;
+  var status = form.querySelector(".form-status");
+  var done = document.querySelector(".register-done");
+  var btn = form.querySelector('button[type="submit"]');
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    status.textContent = "";
+    var firstBad = null;
+    form.querySelectorAll("[required]").forEach(function (el) {
+      var ok = el.value.trim() !== "" && (el.type !== "email" || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));
+      el.closest(".field").classList.toggle("is-invalid", !ok);
+      if (!ok && !firstBad) firstBad = el;
+    });
+    if (firstBad) {
+      status.textContent = "Please fill in the highlighted fields.";
+      firstBad.focus();
+      return;
+    }
+    if (form.querySelector('[name="botcheck"]').value) return;
+
+    var endpoint = form.getAttribute("data-endpoint");
+    if (!endpoint) {
+      status.textContent = "The form isn't connected yet. Please email us at info@arcmura.com.";
+      return;
+    }
+    var data = {};
+    new FormData(form).forEach(function (v, k) { if (k !== "botcheck") data[k] = v; });
+    var key = form.getAttribute("data-key");
+    if (key) data.access_key = key;
+    data.subject = "Arcmura Station pilot interest: " + (data.company || "");
+    data.from_name = "Arcmura website";
+
+    btn.disabled = true;
+    btn.style.opacity = ".6";
+    fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    }).then(function (r) {
+      if (!r.ok) throw new Error("status " + r.status);
+      form.hidden = true;
+      done.hidden = false;
+      done.querySelector("h2").setAttribute("tabindex", "-1");
+      done.querySelector("h2").focus();
+    }).catch(function () {
+      status.textContent = "Something went wrong. Please try again, or email us at info@arcmura.com.";
+    }).then(function () {
+      btn.disabled = false;
+      btn.style.opacity = "";
+    });
+  });
+
+  form.querySelectorAll("input, select, textarea").forEach(function (el) {
+    el.addEventListener("input", function () { var f = el.closest(".field"); if (f) f.classList.remove("is-invalid"); });
+  });
+})();
