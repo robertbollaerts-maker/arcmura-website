@@ -530,7 +530,7 @@ section { position: relative; }
 .register-form[hidden] { display: none; }
 
 /* About text */
-.about-more { margin-top: 18px; color: var(--ink-2); max-width: 40em; }
+.about-more { margin-top: 18px; }
 .about-philosophy { display: block; margin-top: clamp(44px, 6vw, 72px); }
 
 /* ARC7 game intro (single column) */
